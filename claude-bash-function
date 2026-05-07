@@ -1,0 +1,28 @@
+
+function claude() {
+    (
+
+        if [[ -z "$CLAUDE_PODNAME" ]]; then
+            echo "make sure CLAUDE_PODNAME is set"
+            exit 1
+        fi
+        if [[ -z "$CLAUDE_IMAGE" ]]; then
+            echo "make sure CLAUDE_IMAGE is set"
+            exit 1
+        fi
+        set -e
+
+        local ct=$(podman ps --all --noheading --filter name="$CLAUDE_PODNAME" | wc -l)
+        if [[ $ct != 1 ]]; then
+            # needs start
+            podman run -it --name "$CLAUDE_PODNAME" \
+                --userns=keep-id \
+                -v $PWD:/home/bvdeenen/podman-ai \
+                -d \
+                localhost/$CLAUDE_IMAGE:latest \
+                ~/.local/bin/claude
+        fi
+        podman exec -ti "$CLAUDE_PODNAME" ~/.local/bin/claude
+    )
+    return $?
+}

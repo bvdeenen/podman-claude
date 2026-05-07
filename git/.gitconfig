@@ -1,0 +1,14 @@
+[user]
+	email = bartvandeenen@fastmail.fm
+	name = Bart van Deenen
+[push]
+    default = simple
+[core]
+    excludesfile = /home/bvdeenen/.gitignore
+[pull]
+	rebase = false
+[push]
+    autoSetupRemote = true
+[init]
+	defaultBranch = master
+	cmd = diff -i $LOCAL $REMOTE

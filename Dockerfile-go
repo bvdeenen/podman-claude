@@ -1,0 +1,6 @@
+
+FROM localhost/podman-ai
+USER root
+RUN apk add go
+USER bvdeenen
+
