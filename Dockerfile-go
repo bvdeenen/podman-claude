@@ -1,6 +1,8 @@
 
 FROM localhost/podman-ai
 USER root
-RUN apk add go
+RUN curl -o sqlc.zip https://downloads.sqlc.dev/sqlc_1.30.0_linux_amd64.zip
+RUN unzip sqlc.zip && mv sqlc /usr/bin
+RUN apk add go sqlite
 USER bvdeenen
 
